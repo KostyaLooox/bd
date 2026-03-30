@@ -6,6 +6,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./style.css" />
   </head>
+
+  <script>
+document.querySelector(".visit-form__form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const form = e.target;
+
+  const data = {
+    name: form.name.value,
+    phone: form.phone.value,
+    tour: form.tour.value,
+    people: Number(form.people.value),
+  };
+
+  try {
+    const res = await fetch("/api/visit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await res.json();
+
+    if (result.success) {
+      alert("Заявка отправлена ✅");
+      form.reset();
+    } else {
+      alert("Ошибка: " + result.error);
+    }
+  } catch (err) {
+    alert("Сервер не отвечает");
+  }
+});
+</script>
   <body>
     <!-- Hero -->
     <section class="hero">
